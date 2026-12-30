@@ -1,50 +1,54 @@
 /* =========================================================
    Becklig — Portfolio
-   Interactions : thème, navigation, galerie, lightbox, reveal
+   Interactions : menu mobile, navigation, galerie, lightbox
    ========================================================= */
 
 (function () {
   'use strict';
 
-  var html = document.documentElement;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Thème clair / sombre ---------- */
+  /* ---------- Menu mobile ---------- */
 
-  var themeToggle = document.getElementById('themeToggle');
-  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  var nav = document.getElementById('primaryNav');
+  var menuToggle = document.getElementById('menuToggle');
 
-  function applyTheme(theme) {
-    html.dataset.theme = theme;
-    if (themeMeta) {
-      themeMeta.setAttribute('content', theme === 'light' ? '#f3f6fb' : '#070b12');
-    }
-    if (themeToggle) {
-      var next = theme === 'dark' ? 'clair' : 'sombre';
-      themeToggle.setAttribute('aria-label', 'Passer au thème ' + next);
-      themeToggle.setAttribute('title', 'Passer au thème ' + next);
-    }
+  function setMenu(open) {
+    if (!nav || !menuToggle) return;
+    nav.classList.toggle('is-open', open);
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    document.body.classList.toggle('menu-open', open);
+    var label = menuToggle.querySelector('.menu-label');
+    if (label) label.textContent = open ? 'Fermer' : 'Menu';
   }
 
-  applyTheme(html.dataset.theme || 'dark');
+  if (nav && menuToggle) {
+    menuToggle.addEventListener('click', function () {
+      setMenu(!nav.classList.contains('is-open'));
+    });
 
-  if (themeToggle) {
-    themeToggle.addEventListener('click', function () {
-      var next = html.dataset.theme === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
-      try {
-        localStorage.setItem('becklig-theme', next);
-      } catch (e) {}
+    nav.addEventListener('click', function (event) {
+      if (event.target.closest('a')) setMenu(false);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        setMenu(false);
+        menuToggle.focus();
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 900 && nav.classList.contains('is-open')) {
+        setMenu(false);
+      }
     });
   }
 
-  /* ---------- Header, progression, lien actif ---------- */
+  /* ---------- Lien de navigation actif ---------- */
 
-  var header = document.getElementById('siteHeader');
-  var progress = document.querySelector('.scroll-progress');
-  var nav = document.getElementById('primaryNav');
-  var menuToggle = document.getElementById('menuToggle');
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav > a[href^="#"]'));
   var navSections = navLinks
     .map(function (link) {
       var target = document.querySelector(link.getAttribute('href'));
@@ -56,22 +60,20 @@
 
   function onScrollFrame() {
     var y = window.scrollY || window.pageYOffset;
-    if (header) {
-      header.classList.toggle('is-scrolled', y > 12);
-    }
-    if (progress) {
-      var max = document.documentElement.scrollHeight - window.innerHeight;
-      var ratio = max > 0 ? Math.min(Math.max(y / max, 0), 1) : 0;
-      progress.style.transform = 'scaleX(' + ratio + ')';
-    }
     var active = null;
     for (var i = 0; i < navSections.length; i++) {
-      if (navSections[i].section.offsetTop - 160 <= y) {
+      if (navSections[i].section.offsetTop - 150 <= y) {
         active = navSections[i].link;
       }
     }
     navLinks.forEach(function (link) {
-      link.classList.toggle('is-active', link === active);
+      var isActive = link === active;
+      link.classList.toggle('is-active', isActive);
+      if (isActive) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
+      }
     });
     ticking = false;
   }
@@ -86,69 +88,6 @@
   window.addEventListener('scroll', requestScrollFrame, { passive: true });
   window.addEventListener('resize', requestScrollFrame);
   onScrollFrame();
-
-  /* ---------- Menu mobile ---------- */
-
-  function closeMenu() {
-    if (!nav || !menuToggle) return;
-    nav.classList.remove('is-open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Ouvrir le menu');
-  }
-
-  if (nav && menuToggle) {
-    menuToggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('is-open');
-      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      menuToggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-    });
-
-    nav.addEventListener('click', function (event) {
-      if (event.target.closest('a')) closeMenu();
-    });
-
-    document.addEventListener('click', function (event) {
-      if (!nav.classList.contains('is-open')) return;
-      if (nav.contains(event.target) || menuToggle.contains(event.target)) return;
-      closeMenu();
-    });
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
-        closeMenu();
-        menuToggle.focus();
-      }
-    });
-
-    window.addEventListener('resize', function () {
-      if (window.innerWidth > 860) closeMenu();
-    });
-  }
-
-  /* ---------- Apparition au défilement ---------- */
-
-  var revealItems = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    revealItems.forEach(function (item) {
-      item.classList.add('is-visible');
-    });
-  } else {
-    var revealObserver = new IntersectionObserver(
-      function (entries, observer) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -6% 0px' }
-    );
-    revealItems.forEach(function (item) {
-      revealObserver.observe(item);
-    });
-  }
 
   /* ---------- Galerie AirCast PC ---------- */
 
@@ -190,7 +129,6 @@
   var lastFocused = null;
   var lightboxOpen = false;
 
-  // Précharge les captures pour un changement instantané
   shots.forEach(function (shot) {
     var img = new Image();
     img.src = shot.src;
@@ -287,7 +225,7 @@
       function () {
         if (!lightboxOpen) lightbox.hidden = true;
       },
-      reduceMotion ? 0 : 230
+      reduceMotion ? 0 : 220
     );
     if (lastFocused && typeof lastFocused.focus === 'function') {
       lastFocused.focus();
