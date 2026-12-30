@@ -36,4 +36,6 @@ Puis ouvrir <http://localhost:8000>.
 
 ## Déploiement Vercel
 
-Importer ce dépôt depuis [vercel.com/new](https://vercel.com/new). Aucune commande de build ni répertoire de sortie particulier n'est nécessaire : Vercel sert directement les fichiers statiques à la racine.
+Le site est en ligne sur **<https://portfolio-seven-amber-nmfs1xsqub.vercel.app/>**.
+
+Ce dépôt est importé sur [Vercel](https://vercel.com/becklig/portfolio) : chaque push sur `main` déclenche automatiquement un nouveau déploiement de production. Aucune commande de build ni répertoire de sortie particulier n'est nécessaire : Vercel sert directement les fichiers statiques à la racine.
