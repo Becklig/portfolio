@@ -93,22 +93,22 @@
 
   var shots = [
     {
-      src: 'assets/aircast-partage.webp',
+      src: 'assets/aircast-partage.webp?v=2',
       alt: "Capture de l'onglet Partager d'AirCast PC",
       label: 'Onglet Partager — diffusion, code de sécurité et adresse'
     },
     {
-      src: 'assets/aircast-regarder.webp',
+      src: 'assets/aircast-regarder.webp?v=2',
       alt: "Capture de l'onglet Regarder d'AirCast PC",
       label: 'Onglet Regarder — PC détectés sur le réseau local'
     },
     {
-      src: 'assets/aircast-reglages.webp',
+      src: 'assets/aircast-reglages.webp?v=2',
       alt: "Capture de l'onglet Réglages d'AirCast PC",
       label: 'Onglet Réglages — thèmes, options et mises à jour'
     },
     {
-      src: 'assets/aircast-clair.webp',
+      src: 'assets/aircast-clair.webp?v=2',
       alt: "Capture d'AirCast PC avec le thème clair",
       label: 'Thème clair — interface Crisp Light'
     }
