@@ -1,418 +1,372 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="no-js">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Becklig — Logiciels Rust pour le réseau local</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Becklig — Outils Rust pour le réseau local</title>
   <meta name="description" content="Portfolio de Becklig : AirCast PC et LAN Explorer, deux outils open source en Rust pour partager son écran et collaborer sur le réseau local, sans cloud ni compte.">
   <meta name="author" content="Becklig">
-  <meta name="theme-color" content="#f1ede3">
+  <meta name="theme-color" content="#090909">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://beckligs-portfolio.vercel.app/">
   <meta property="og:title" content="Becklig — Vos machines. Leur réseau. Zéro cloud.">
   <meta property="og:description" content="AirCast PC et LAN Explorer : partage d'écran et collaboration sur réseau local, en Rust, sans cloud ni compte.">
-  <meta property="og:image" content="https://beckligs-portfolio.vercel.app/assets/og-image.png?v=2">
+  <meta property="og:image" content="https://beckligs-portfolio.vercel.app/assets/og-image.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Becklig — Vos machines. Leur réseau. Zéro cloud. AirCast PC et LAN Explorer.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Becklig — Vos machines. Leur réseau. Zéro cloud.">
   <meta name="twitter:description" content="AirCast PC et LAN Explorer : partage d'écran et collaboration sur réseau local, en Rust, sans cloud ni compte.">
-  <meta name="twitter:image" content="https://beckligs-portfolio.vercel.app/assets/og-image.png?v=2">
+  <meta name="twitter:image" content="https://beckligs-portfolio.vercel.app/assets/og-image.png?v=3">
   <link rel="canonical" href="https://beckligs-portfolio.vercel.app/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..900;1,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="preload" href="assets/fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.remove('no-js'); document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
-<body id="top">
+<body>
   <a class="skip-link" href="#main">Aller au contenu</a>
 
-  <header class="site-header" id="siteHeader">
-    <div class="wrap header-inner">
-      <a class="wordmark" href="#top" aria-label="Becklig, retour en haut">
-        <span>Becklig</span><span class="wordmark-dot" aria-hidden="true">.</span>
-        <span class="wordmark-meta" aria-hidden="true">Portfolio / 2026</span>
-      </a>
+  <svg hidden aria-hidden="true">
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  </svg>
 
-      <nav class="nav" id="primaryNav" aria-label="Navigation principale">
-        <a href="#projets"><span class="nav-num">01</span>Projets</a>
-        <a href="#approche"><span class="nav-num">02</span>Approche</a>
-        <a href="#github"><span class="nav-num">03</span>GitHub</a>
-        <div class="nav-foot">
-          <a href="https://github.com/Becklig" target="_blank" rel="noopener noreferrer">github.com/Becklig ↗</a>
-          <span>Rust · Réseau local · Open source</span>
-        </div>
-      </nav>
-
-      <div class="header-actions">
-        <a class="header-link" href="https://github.com/Becklig" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="primaryNav">
-          <span class="menu-label">Menu</span>
-          <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
-        </button>
-      </div>
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#accueil" aria-label="Becklig, retour à l'accueil">Becklig<i aria-hidden="true">.</i></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#projets" data-nav="projets">Projets</a>
+      <a href="#approche" data-nav="approche">Approche</a>
+      <a href="#github" data-nav="github">GitHub</a>
+    </nav>
+    <div class="topbar-right">
+      <a class="topbar-github" href="https://github.com/Becklig" target="_blank" rel="noopener noreferrer">GitHub <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <span class="counter" id="counter" aria-hidden="true">01 / 04</span>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Ouvrir le menu">
+        <span class="menu-label">Menu</span>
+        <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+      </button>
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap">
-        <div class="hero-top">
-          <span>Becklig — développeur indépendant</span>
-          <span class="hero-top-mid">Rust · Réseau local · Open source</span>
-          <span>Windows · Linux</span>
-        </div>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <nav aria-label="Navigation mobile">
+      <a href="#projets"><span>01</span>Projets</a>
+      <a href="#approche"><span>02</span>Approche</a>
+      <a href="#github"><span>03</span>GitHub</a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a href="https://github.com/Becklig" target="_blank" rel="noopener noreferrer">github.com/Becklig <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <p>Rust · Réseau local · Open source</p>
+    </div>
+  </div>
 
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <h1 id="hero-title">
-              <span class="line"><span>Vos machines.</span></span>
-              <span class="line"><span>Leur réseau.</span></span>
-              <span class="line"><span><em>Zéro cloud.</em></span></span>
-            </h1>
-          </div>
+  <div class="scroll-progress" aria-hidden="true"><i id="progressBar"></i></div>
 
-          <aside class="hero-aside">
-            <figure class="portrait">
-              <img src="assets/avatar.webp" alt="Avatar GitHub de Becklig" width="72" height="72">
-              <figcaption>Becklig<br><span>développeur indépendant</span></figcaption>
-            </figure>
-            <p class="hero-intro">
-              Je conçois des applications de bureau en Rust pour partager un écran et collaborer sur un réseau local.
-              Tout passe directement entre vos ordinateurs&nbsp;: ni compte, ni serveur, ni données qui traînent ailleurs.
-            </p>
-            <div class="hero-actions">
-              <a class="text-link" href="#projets">Voir les projets <span aria-hidden="true">↓</span></a>
-              <a class="text-link text-link--muted" href="https://github.com/Becklig" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+  <nav class="rail" id="rail" aria-label="Sections de la page">
+    <a href="#accueil" data-rail="accueil" aria-label="Accueil"><span></span></a>
+    <a href="#projets" data-rail="projets" aria-label="Projets"><span></span></a>
+    <a href="#approche" data-rail="approche" aria-label="Approche"><span></span></a>
+    <a href="#github" data-rail="github" aria-label="GitHub"><span></span></a>
+  </nav>
+
+  <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <main id="main" tabindex="-1">
+    <!-- 01 — Accueil -->
+    <section class="panel hero" id="accueil" data-section data-name="Accueil" aria-labelledby="hero-name">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="hero-glow"></span>
+        <span class="hero-ring hero-ring--1"></span>
+        <span class="hero-ring hero-ring--2"></span>
+        <span class="hero-ring hero-ring--3"></span>
+      </div>
+
+      <p class="kicker hero-kicker">Développeur indépendant <span>·</span> Rust <span>·</span> Réseau local</p>
+
+      <div class="hero-main">
+        <h1 class="hero-name" id="hero-name"><span>Becklig</span><i aria-hidden="true">.</i></h1>
+
+        <div class="hero-visual" aria-hidden="true">
+          <figure class="hero-shot">
+            <img src="assets/aircast-partage.webp?v=2" alt="" width="1000" height="700">
+          </figure>
+          <div class="invite-ticket invite-ticket--hero">
+            <div class="ticket-head"><span>Invitation LAN</span><span>05:00</span></div>
+            <div class="ticket-main">
+              <div>
+                <span class="ticket-label">Code PIN</span>
+                <strong class="ticket-pin">482 <em>913</em></strong>
+                <span class="ticket-addr">192.168.1.10:47474</span>
+              </div>
+              <span class="ticket-qr"><img src="assets/qr-invitation.svg" alt=""></span>
             </div>
-          </aside>
-        </div>
-
-        <div class="hero-index" aria-label="Index des projets">
-          <a class="index-item" href="#aircast">
-            <span class="index-num">01</span>
-            <span class="index-title">AirCast PC</span>
-            <span class="index-desc">Partage d'écran PC à PC sur le réseau local</span>
-            <span class="index-meta">v1.4.3 · Rust / egui</span>
-            <span class="index-arrow" aria-hidden="true">↓</span>
-          </a>
-          <a class="index-item" href="#lan-explorer">
-            <span class="index-num">02</span>
-            <span class="index-title">LAN Explorer</span>
-            <span class="index-desc">Explorateur de fichiers collaboratif et chiffré</span>
-            <span class="index-meta">v0.2.2 · Rust / Tauri</span>
-            <span class="index-arrow" aria-hidden="true">↓</span>
-          </a>
+            <div class="ticket-route">PC hôte <span>→</span> ~/Partage <span>→</span> PC invité</div>
+          </div>
+          <div class="hero-icon"><img src="assets/aircast-icon.webp?v=2" alt=""></div>
         </div>
       </div>
 
-      <div class="ledger" aria-label="Repères">
-        <div class="wrap ledger-grid">
-          <div class="ledger-item">
-            <span class="ledger-num">02</span>
-            <span class="ledger-label">outils publiés</span>
-          </div>
-          <div class="ledger-item">
-            <span class="ledger-num">00</span>
-            <span class="ledger-label">serveur ou cloud requis</span>
-          </div>
-          <div class="ledger-item">
-            <span class="ledger-num">100<span>%</span></span>
-            <span class="ledger-label">réseau local</span>
-          </div>
-          <div class="ledger-item">
-            <span class="ledger-num">FR</span>
-            <span class="ledger-label">interface en français</span>
-          </div>
+      <div class="hero-foot">
+        <p class="hero-lede">Je conçois des outils en Rust pour partager un écran et collaborer sur le réseau local. Tout passe directement entre vos machines&nbsp;: ni compte, ni serveur, ni cloud.</p>
+        <div class="hero-actions">
+          <a class="btn btn--accent" href="#projets">Mes projets <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+          <a class="btn" href="https://github.com/Becklig" target="_blank" rel="noopener noreferrer">GitHub <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
         </div>
+        <p class="status"><i aria-hidden="true"></i>AirCast PC 1.4.3 et LAN Explorer 0.2.2 publiés <b class="status-line" aria-hidden="true"></b></p>
       </div>
+
+      <a class="cue" href="#projets" aria-label="Voir les projets"><svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></a>
     </section>
 
-    <section class="projects section" id="projets" aria-labelledby="projects-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="section-tag"><span>01</span>Projets</p>
-          <h2 id="projects-title">Deux outils.<br><em>Zéro intermédiaire.</em></h2>
-          <p class="section-intro">
-            Deux applications complètes, publiées et installables. Elles font ce qu'on attend d'elles, hors ligne,
-            sans service tiers.
-          </p>
-        </header>
+    <!-- 02 — Projets -->
+    <section class="panel projects" id="projets" data-section data-name="Projets" aria-labelledby="projects-title">
+      <header class="section-head reveal">
+        <p class="kicker"><span>02</span>Projets</p>
+        <h2 class="section-title" id="projects-title">Mes projets</h2>
+      </header>
+
+      <div class="projects-toolbar reveal">
+        <div class="filters" role="group" aria-label="Filtrer les projets">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Tous <sup>2</sup></button>
+          <button class="filter" type="button" data-filter="ecran" aria-pressed="false">Partage d'écran <sup>1</sup></button>
+          <button class="filter" type="button" data-filter="fichiers" aria-pressed="false">Fichiers <sup>1</sup></button>
+        </div>
+        <p class="projects-count" id="projectsCount">2 projets · open source</p>
       </div>
 
-      <article class="project project--aircast" id="aircast" aria-labelledby="aircast-title">
-        <div class="wrap project-grid">
-          <div class="project-visual">
-            <div class="frame">
-              <div class="frame-bar">
-                <span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="frame-title">AirCast PC — aperçu</span>
-                <span class="frame-meta">Rust · egui</span>
-              </div>
-              <button class="shot-button" id="aircastShotButton" type="button" aria-label="Agrandir la capture d'écran d'AirCast PC">
-                <img class="shot-main" id="aircastShot" src="assets/aircast-partage.webp?v=2" alt="Capture de l'onglet Partager d'AirCast PC" width="1000" height="700">
-                <span class="shot-hint" aria-hidden="true">Agrandir <span>⤢</span></span>
-              </button>
-              <div class="shot-tabs" role="group" aria-label="Captures d'écran d'AirCast PC">
-                <button class="shot-tab is-active" type="button" aria-pressed="true" data-shot="0"><span>01</span>Partager</button>
-                <button class="shot-tab" type="button" aria-pressed="false" data-shot="1"><span>02</span>Regarder</button>
-                <button class="shot-tab" type="button" aria-pressed="false" data-shot="2"><span>03</span>Réglages</button>
-                <button class="shot-tab" type="button" aria-pressed="false" data-shot="3"><span>04</span>Thème clair</button>
-              </div>
-            </div>
-            <p class="visual-caption">
-              <span>Captures réelles de l'application</span>
-              <span>Cliquer pour agrandir</span>
-            </p>
-          </div>
-
-          <div class="project-info">
-            <p class="project-kicker"><span>01</span>Partage d'écran</p>
-            <div class="project-title-row">
-              <img class="project-icon" src="assets/aircast-icon.webp?v=2" alt="" width="54" height="54">
-              <h3 id="aircast-title">AirCast PC</h3>
-            </div>
-            <p class="project-lede">
-              Un PC diffuse son écran, une fenêtre ou son audio. L'autre le regarde en direct sur le réseau local,
-              sans compte et sans serveur.
-            </p>
-
-            <ol class="feature-list">
-              <li><span>01</span><p>Écran complet ou fenêtre unique, de 5 à 60 images/s, curseur optionnel.</p></li>
-              <li><span>02</span><p>Son du PC diffusé et protocole v3 à faible latence avec accusé de réception.</p></li>
-              <li><span>03</span><p>Découverte automatique sur le LAN et code de sécurité à 6 chiffres.</p></li>
-              <li><span>04</span><p>Dix thèmes d'interface, plein écran et mises à jour intégrées.</p></li>
-            </ol>
-
-            <dl class="spec-list">
-              <div><dt>Stack</dt><dd>Rust · egui / eframe</dd></div>
-              <div><dt>Transport</dt><dd>TCP · protocole v3</dd></div>
-              <div><dt>Sécurité</dt><dd>Code à 6 chiffres</dd></div>
-              <div><dt>Plateformes</dt><dd>Windows · Linux</dd></div>
-              <div><dt>Version</dt><dd>v1.4.3</dd></div>
-              <div><dt>Licence</dt><dd>MIT</dd></div>
-            </dl>
-
-            <div class="project-actions">
-              <a class="btn btn--solid" href="https://github.com/Becklig/aircast-pc" target="_blank" rel="noopener noreferrer">Dépôt GitHub <span aria-hidden="true">↗</span></a>
-              <a class="btn btn--line" href="https://github.com/Becklig/aircast-pc/releases/latest" target="_blank" rel="noopener noreferrer">Télécharger <span aria-hidden="true">↓</span></a>
-            </div>
-            <p class="project-stars"><span class="js-stars" data-repo="aircast-pc">2</span> étoiles sur GitHub · Licence MIT</p>
-          </div>
-        </div>
-      </article>
-
-      <article class="project project--lan" id="lan-explorer" aria-labelledby="lan-title">
-        <div class="wrap project-grid project-grid--reverse">
-          <div class="project-info">
-            <p class="project-kicker"><span>02</span>Fichiers collaboratifs</p>
-            <div class="project-title-row">
-              <img class="project-icon project-icon--lan" src="assets/lan-explorer-icon.webp" alt="" width="54" height="54">
-              <h3 id="lan-title">LAN Explorer</h3>
-            </div>
-            <p class="project-lede">
-              Un explorateur de fichiers pour le réseau local. Un PC partage un dossier&nbsp;; les autres le parcourent
-              comme un disque local, avec verrous, corbeille et sauvegardes chiffrées.
-            </p>
-
-            <ol class="feature-list">
-              <li><span>01</span><p>Invitation par PIN à 6 chiffres, QR code ou lien, valable 5 minutes.</p></li>
-              <li><span>02</span><p>Droits lecture/écriture, verrous de fichiers et corbeille côté hôte.</p></li>
-              <li><span>03</span><p>Chiffrement de bout en bout avec échange de clés SPAKE2.</p></li>
-              <li><span>04</span><p>Sauvegardes Parachute incrémentales, chiffrées et versionnées sur votre PC.</p></li>
-            </ol>
-
-            <dl class="spec-list">
-              <div><dt>Stack</dt><dd>Rust · Tauri v2 · React · TS</dd></div>
-              <div><dt>Chiffrement</dt><dd>Bout en bout · SPAKE2</dd></div>
-              <div><dt>Invitation</dt><dd>PIN, QR code ou lien</dd></div>
-              <div><dt>Plateformes</dt><dd>Windows · Linux</dd></div>
-              <div><dt>Version</dt><dd>v0.2.2</dd></div>
-              <div><dt>Statut</dt><dd>Open source</dd></div>
-            </dl>
-
-            <div class="project-actions">
-              <a class="btn btn--solid" href="https://github.com/Becklig/lan-explorer" target="_blank" rel="noopener noreferrer">Dépôt GitHub <span aria-hidden="true">↗</span></a>
-              <a class="btn btn--line" href="https://github.com/Becklig/lan-explorer/releases/latest" target="_blank" rel="noopener noreferrer">Télécharger <span aria-hidden="true">↓</span></a>
-            </div>
-            <p class="project-stars"><span class="js-stars" data-repo="lan-explorer">2</span> étoiles sur GitHub · Open source</p>
-          </div>
-
-          <div class="project-visual">
-            <div class="invite-ticket" role="img" aria-label="Schéma d'une invitation LAN Explorer : code PIN 482 913, QR code, dossier partagé entre PC hôte et PC invité, chiffrement de bout en bout SPAKE2">
-              <div class="ticket-head">
-                <span>Invitation — LAN Explorer</span>
-                <span class="ticket-live">Valable 05:00</span>
-              </div>
-              <div class="ticket-main">
-                <div class="ticket-pin">
-                  <span class="ticket-label">Code PIN</span>
-                  <p class="pin">482<span>913</span></p>
-                  <p class="ticket-address">192.168.1.10<span>:47474</span></p>
+      <ul class="project-grid" id="projectGrid">
+        <li class="project-item" data-genre="ecran">
+          <article class="project-card">
+            <button class="project-open" type="button" data-project="aircast" aria-label="Ouvrir la fiche d'AirCast PC">
+              <figure class="project-media">
+                <img src="assets/aircast-partage.webp?v=2" alt="Aperçu de l'onglet Partager d'AirCast PC" width="1000" height="700" loading="lazy">
+                <span class="project-badge">01</span>
+              </figure>
+              <div class="project-info">
+                <p class="project-meta">Partage d'écran <span>·</span> 2026</p>
+                <div class="project-title">
+                  <h3>AirCast PC</h3>
+                  <span class="round-arrow" aria-hidden="true"><svg class="ic"><use href="#i-ext"/></svg></span>
                 </div>
-                <div class="ticket-qr">
-                  <img src="assets/qr-invitation.svg" alt="" width="160" height="160">
+                <p class="project-desc">Un PC diffuse son écran, une fenêtre ou son audio. L'autre le regarde en direct sur le réseau local, sans compte ni serveur.</p>
+                <ul class="project-tags"><li>Rust</li><li>egui</li><li>v1.4.3</li><li>MIT</li></ul>
+              </div>
+            </button>
+          </article>
+        </li>
+
+        <li class="project-item" data-genre="fichiers">
+          <article class="project-card">
+            <button class="project-open" type="button" data-project="lan" aria-label="Ouvrir la fiche de LAN Explorer">
+              <figure class="project-media project-media--ticket">
+                <div class="invite-ticket invite-ticket--card">
+                  <div class="ticket-head"><span>Invitation — LAN Explorer</span><span>Valable 05:00</span></div>
+                  <div class="ticket-main">
+                    <div>
+                      <span class="ticket-label">Code PIN</span>
+                      <strong class="ticket-pin">482 <em>913</em></strong>
+                      <span class="ticket-addr">192.168.1.10:47474</span>
+                    </div>
+                    <span class="ticket-qr"><img src="assets/qr-invitation.svg" alt=""></span>
+                  </div>
+                  <p class="ticket-route">PC hôte <span>→</span> ~/Partage <span>→</span> PC invité</p>
                 </div>
+                <span class="project-badge">02</span>
+              </figure>
+              <div class="project-info">
+                <p class="project-meta">Fichiers collaboratifs <span>·</span> 2026</p>
+                <div class="project-title">
+                  <h3>LAN Explorer</h3>
+                  <span class="round-arrow" aria-hidden="true"><svg class="ic"><use href="#i-ext"/></svg></span>
+                </div>
+                <p class="project-desc">Un explorateur de fichiers pour le réseau local. Un PC partage un dossier ; les autres le parcourent comme un disque local, avec verrous, corbeille et sauvegardes chiffrées.</p>
+                <ul class="project-tags"><li>Rust</li><li>Tauri v2</li><li>v0.2.2</li><li>Open source</li></ul>
               </div>
-              <div class="ticket-route">
-                <span>PC hôte</span>
-                <span aria-hidden="true">→</span>
-                <span>~/Partage</span>
-                <span aria-hidden="true">→</span>
-                <span>PC invité</span>
-              </div>
-              <div class="ticket-foot">
-                <span>Lecture / écriture</span>
-                <span>1 usage</span>
-                <span>SPAKE2 · chiffré de bout en bout</span>
-              </div>
-            </div>
-            <div class="ticket-notes" aria-hidden="true">
-              <div><span>Dossier partagé</span><strong>~/Partage</strong></div>
-              <div><span>Droits invité</span><strong>Lecture / écriture</strong></div>
-              <div><span>Portée</span><strong>1 usage · 5 min</strong></div>
-            </div>
-            <p class="visual-caption visual-caption--dark">
-              <span>Schéma d'une invitation</span>
-              <span>LAN Explorer</span>
-            </p>
-          </div>
-        </div>
-      </article>
+            </button>
+          </article>
+        </li>
+      </ul>
 
-      <div class="wrap projects-more">
-        <p>D'autres expériences verront le jour sur GitHub.</p>
-        <a class="text-link" href="https://github.com/Becklig?tab=repositories" target="_blank" rel="noopener noreferrer">Voir tous les dépôts <span aria-hidden="true">↗</span></a>
-      </div>
+      <p class="sr" id="projectAnnounce" role="status" aria-live="polite"></p>
+      <p class="projects-more reveal">D'autres expériences verront le jour sur <a href="https://github.com/Becklig?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></p>
     </section>
 
-    <section class="approach section" id="approche" aria-labelledby="approach-title">
-      <div class="wrap approach-grid">
-        <div class="approach-intro">
-          <p class="section-tag"><span>02</span>Approche</p>
-          <h2 id="approach-title">Du protocole<br>à l'interface,<br><em>sans raccourci.</em></h2>
-          <p class="section-intro">
-            J'aime les logiciels qui vont droit au but&nbsp;: natifs, légers, en français et discrets par conception.
-          </p>
-          <blockquote class="quote">«&nbsp;Un logiciel utile n'a pas besoin de vos données.&nbsp;»</blockquote>
-          <div class="signature">
-            <img src="assets/avatar.webp" alt="" width="44" height="44">
-            <span>Becklig<small>Rust · réseau local</small></span>
+    <!-- 03 — Approche -->
+    <section class="panel method" id="approche" data-section data-name="Approche" aria-labelledby="method-title">
+      <header class="section-head reveal">
+        <p class="kicker"><span>03</span>Approche</p>
+        <h2 class="section-title" id="method-title">Ma façon de bosser</h2>
+      </header>
+
+      <ol class="steps">
+        <li class="step reveal">
+          <div class="step-art" aria-hidden="true">
+            <svg viewBox="0 0 260 180" fill="none">
+              <line x1="66" y1="58" x2="130" y2="92" stroke="#ff5a1f" stroke-width="2"/>
+              <line x1="194" y1="52" x2="130" y2="92" stroke="#ff5a1f" stroke-width="2"/>
+              <line x1="130" y1="100" x2="130" y2="148" stroke="#ff5a1f" stroke-width="2"/>
+              <circle cx="130" cy="94" r="10" fill="#ff5a1f"/>
+              <circle cx="130" cy="94" r="19" stroke="#ff5a1f" stroke-width="1.2" opacity=".5"/>
+              <rect x="28" y="34" width="72" height="46" rx="4" fill="#141414" stroke="#f5f5f5" stroke-width="2"/>
+              <path d="M28 46h72" stroke="#f5f5f5" stroke-width="2"/>
+              <circle cx="37" cy="40" r="1.6" fill="#ff5a1f"/>
+              <path d="M52 80v8m-12 0h24" stroke="#f5f5f5" stroke-width="2"/>
+              <rect x="160" y="26" width="72" height="46" rx="4" fill="#141414" stroke="#f5f5f5" stroke-width="2"/>
+              <path d="M160 38h72" stroke="#f5f5f5" stroke-width="2"/>
+              <circle cx="169" cy="32" r="1.6" fill="#ff5a1f"/>
+              <path d="M184 72v8m-12 0h24" stroke="#f5f5f5" stroke-width="2"/>
+              <rect x="102" y="148" width="56" height="30" rx="4" fill="#f5f5f5"/>
+              <path d="M118 156h24M130 156v14" stroke="#090909" stroke-width="2.4"/>
+            </svg>
           </div>
-        </div>
+          <div class="step-rule"><span class="step-num">1</span><i aria-hidden="true"></i></div>
+          <h3>Le réseau d'abord</h3>
+          <p>Je pars du protocole avant de dessiner une interface&nbsp;: découverte automatique sur le LAN, échanges binaires sur mesure en TCP/UDP, gestion des sessions et chiffrement de bout en bout.</p>
+          <ul class="step-tags"><li>Découverte LAN</li><li>Protocoles</li><li>SPAKE2</li><li>Sessions</li></ul>
+        </li>
 
-        <div class="approach-list">
-          <article class="approach-row">
-            <span class="approach-num">01</span>
-            <div>
-              <h3>Réseau d'abord</h3>
-              <p>Découverte automatique sur le LAN, protocoles binaires sur mesure, TCP/UDP, gestion des sessions et chiffrement de bout en bout.</p>
-              <ul class="tags">
-                <li>Découverte LAN</li>
-                <li>Protocoles</li>
-                <li>SPAKE2</li>
-                <li>Sessions</li>
-              </ul>
-            </div>
-          </article>
+        <li class="step reveal">
+          <div class="step-art" aria-hidden="true">
+            <svg viewBox="0 0 260 180" fill="none">
+              <rect x="52" y="26" width="156" height="118" rx="8" fill="#141414" stroke="#f5f5f5" stroke-width="2"/>
+              <path d="M52 50h156" stroke="#f5f5f5" stroke-width="2"/>
+              <rect x="64" y="34" width="10" height="8" rx="1" fill="#ff5a1f"/>
+              <path d="M82 38h30" stroke="#f5f5f5" stroke-width="2"/>
+              <rect x="68" y="66" width="62" height="48" rx="3" fill="#f5f5f5"/>
+              <path d="M80 82h28m-28 10h38m-38 10h22" stroke="#090909" stroke-width="2.4"/>
+              <path d="M150 70h40m-40 12h28m-28 12h34m-34 12h22" stroke="#ff5a1f" stroke-width="2.4"/>
+              <path d="M196 122v22m-8-8 8 9 8-9" stroke="#ff5a1f" stroke-width="2.4"/>
+              <path d="M48 154h164" stroke="#f5f5f5" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="step-rule"><span class="step-num">2</span><i aria-hidden="true"></i></div>
+          <h3>Natif, pas enveloppé</h3>
+          <p>Des applications légères et réactives&nbsp;: Rust et egui/eframe pour AirCast PC, Tauri v2, React et TypeScript pour LAN Explorer. Pas de navigateur caché à embarquer.</p>
+          <ul class="step-tags"><li>Rust</li><li>egui · eframe</li><li>Tauri v2</li><li>Windows · Linux</li></ul>
+        </li>
 
-          <article class="approach-row">
-            <span class="approach-num">02</span>
-            <div>
-              <h3>Natifs, pas enveloppés</h3>
-              <p>Des interfaces réactives et compactes avec Rust, egui/eframe et Tauri v2, côté React et TypeScript pour la couche produit.</p>
-              <ul class="tags">
-                <li>Rust</li>
-                <li>egui</li>
-                <li>Tauri v2</li>
-                <li>React · TypeScript</li>
-                <li>Windows · Linux</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="approach-row">
-            <span class="approach-num">03</span>
-            <div>
-              <h3>Jusqu'au bout</h3>
-              <p>Des applications finies&nbsp;: interface en français, thèmes clair et sombre, mises à jour intégrées et paquets prêts à installer.</p>
-              <ul class="tags">
-                <li>UX francophone</li>
-                <li>Thèmes</li>
-                <li>Mises à jour</li>
-                <li>.deb · .rpm · AppImage</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </div>
+        <li class="step reveal">
+          <div class="step-art" aria-hidden="true">
+            <svg viewBox="0 0 260 180" fill="none">
+              <path d="M130 34 202 70v62l-72 36-72-36V70l72-36Z" fill="#141414" stroke="#f5f5f5" stroke-width="2"/>
+              <path d="M58 70l72 36 72-36M130 106v62" stroke="#f5f5f5" stroke-width="2"/>
+              <path d="M94 52l72 36" stroke="#ff5a1f" stroke-width="2.4"/>
+              <path d="M130 78v54" stroke="#ff5a1f" stroke-width="2.4"/>
+              <circle cx="196" cy="44" r="18" fill="#ff5a1f"/>
+              <path d="m188 44 6 6 10-12" stroke="#090909" stroke-width="2.6"/>
+            </svg>
+          </div>
+          <div class="step-rule"><span class="step-num">3</span><i aria-hidden="true"></i></div>
+          <h3>Jusqu'au bout</h3>
+          <p>Des outils finis et utilisables&nbsp;: interface en français, thèmes clair et sombre, mises à jour intégrées et paquets prêts à installer sur Windows et Linux.</p>
+          <ul class="step-tags"><li>UX francophone</li><li>Mises à jour</li><li>.deb · .rpm · AppImage</li><li>Windows</li></ul>
+        </li>
+      </ol>
     </section>
 
-    <section class="github-cta" id="github" aria-labelledby="github-title">
-      <div class="wrap">
-        <p class="section-tag"><span>03</span>Open source</p>
-        <div class="cta-grid">
-          <h2 id="github-title">Le code est<br><em>ouvert.</em></h2>
-          <div class="cta-side">
-            <p>
-              AirCast PC, LAN Explorer et les prochains projets sont sur GitHub. Les retours, les idées et les
-              contributions sont bienvenus.
-            </p>
-            <a class="btn btn--ink" href="https://github.com/Becklig" target="_blank" rel="noopener noreferrer">github.com/Becklig <span aria-hidden="true">↗</span></a>
+    <!-- 04 — GitHub -->
+    <section class="panel contact" id="github" data-section data-name="GitHub" aria-labelledby="contact-title">
+      <div class="contact-visual" aria-hidden="true">
+        <div class="invite-ticket invite-ticket--contact">
+          <div class="ticket-head"><span>Invitation — LAN Explorer</span><span>Valable 05:00</span></div>
+          <div class="ticket-main">
+            <div>
+              <span class="ticket-label">Code PIN</span>
+              <strong class="ticket-pin">482 <em>913</em></strong>
+              <span class="ticket-addr">192.168.1.10:47474</span>
+            </div>
+            <span class="ticket-qr"><img src="assets/qr-invitation.svg" alt=""></span>
           </div>
+          <div class="ticket-route">PC hôte <span>→</span> ~/Partage <span>→</span> PC invité</div>
+          <div class="ticket-foot"><span>Lecture / écriture</span><span>SPAKE2 · chiffré</span></div>
         </div>
       </div>
+
+      <header class="section-head reveal">
+        <p class="kicker"><span>04</span>Open source</p>
+        <h2 class="contact-title" id="contact-title"><span>Le code est</span> <span><em>ouvert.</em></span></h2>
+      </header>
+
+      <div class="contact-body reveal">
+        <p class="contact-lede">AirCast PC, LAN Explorer et la suite sont sur GitHub. Une idée, un bug ou une contribution&nbsp;: tout est bienvenu.</p>
+        <a class="contact-link" href="https://github.com/Becklig" target="_blank" rel="noopener noreferrer">
+          <span>github.com/Becklig</span>
+          <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>
+        </a>
+        <ul class="contact-links">
+          <li><a href="https://github.com/Becklig/aircast-pc" target="_blank" rel="noopener noreferrer">AirCast PC <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+          <li><a href="https://github.com/Becklig/lan-explorer" target="_blank" rel="noopener noreferrer">LAN Explorer <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+          <li><a href="https://github.com/Becklig?tab=repositories" target="_blank" rel="noopener noreferrer">Tous les dépôts <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+        </ul>
+      </div>
+
+      <footer class="contact-foot reveal">
+        <span>© 2026 Becklig</span>
+        <span>Fait sans cloud.</span>
+        <a href="#accueil">Haut de page <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      </footer>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="wordmark wordmark--footer" href="#top" aria-label="Becklig, retour en haut">
-            <span>Becklig</span><span class="wordmark-dot" aria-hidden="true">.</span>
-          </a>
-          <p>Outils open source en Rust pour le réseau local. Sans cloud, sans compte, sans détour.</p>
+  <dialog class="detail" id="projectDialog" aria-labelledby="detailTitle">
+    <div class="detail-scroll">
+      <div class="detail-visual">
+        <div class="detail-stage">
+          <div class="detail-gallery" id="detailGallery">
+            <img id="detailImg" src="assets/aircast-partage.webp?v=2" alt="" width="1000" height="700">
+          </div>
+          <div class="detail-ticket" id="detailTicket" hidden>
+            <div class="invite-ticket invite-ticket--detail">
+              <div class="ticket-head"><span>Invitation — LAN Explorer</span><span>Valable 05:00</span></div>
+              <div class="ticket-main">
+                <div>
+                  <span class="ticket-label">Code PIN</span>
+                  <strong class="ticket-pin">482 <em>913</em></strong>
+                  <span class="ticket-addr">192.168.1.10:47474</span>
+                </div>
+                <span class="ticket-qr"><img src="assets/qr-invitation.svg" alt=""></span>
+              </div>
+              <div class="ticket-route">PC hôte <span>→</span> ~/Partage <span>→</span> PC invité</div>
+              <div class="ticket-foot"><span>Lecture / écriture</span><span>SPAKE2 · chiffré de bout en bout</span></div>
+            </div>
+          </div>
         </div>
-        <div class="footer-col">
-          <p class="footer-label">Projets</p>
-          <a href="https://github.com/Becklig/aircast-pc" target="_blank" rel="noopener noreferrer">AirCast PC ↗</a>
-          <a href="https://github.com/Becklig/lan-explorer" target="_blank" rel="noopener noreferrer">LAN Explorer ↗</a>
-        </div>
-        <div class="footer-col">
-          <p class="footer-label">Ailleurs</p>
-          <a href="https://github.com/Becklig" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a href="#top">Haut de page ↑</a>
-        </div>
+        <div class="detail-thumbs" id="detailThumbs" role="group" aria-label="Captures d'écran d'AirCast PC"></div>
       </div>
-      <div class="footer-bottom">
-        <span>© 2026 Becklig</span>
-        <span>Hébergé sur Vercel</span>
-        <span>Fait sans cloud.</span>
+      <div class="detail-body">
+        <p class="detail-meta" id="detailMeta"></p>
+        <h2 id="detailTitle" tabindex="-1"></h2>
+        <p class="detail-lede" id="detailLede"></p>
+        <p class="detail-text" id="detailText"></p>
+        <ul class="detail-points" id="detailPoints"></ul>
+        <dl class="detail-specs" id="detailSpecs"></dl>
+        <div class="detail-actions">
+          <a class="btn btn--accent" id="detailRepo" href="https://github.com/Becklig" target="_blank" rel="noopener noreferrer">Dépôt GitHub <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          <a class="btn" id="detailDownload" href="https://github.com/Becklig" target="_blank" rel="noopener noreferrer">Télécharger <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
+        </div>
+        <p class="detail-stars"><span class="js-stars" id="detailStars" data-repo="">2</span> étoiles sur GitHub · <span id="detailLicense">MIT</span></p>
       </div>
     </div>
-  </footer>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galerie de captures d'écran d'AirCast PC" hidden>
-    <div class="lightbox-bar">
-      <span class="lightbox-kicker">AirCast PC — captures</span>
-      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Fermer la galerie">Fermer <span aria-hidden="true">×</span></button>
+    <div class="detail-bar">
+      <button class="round" id="detailPrev" type="button" aria-label="Projet précédent"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button>
+      <button class="round" id="detailNext" type="button" aria-label="Projet suivant"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+      <button class="round round--close" id="detailClose" type="button" aria-label="Fermer la fiche"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
-    <button class="lightbox-nav lightbox-nav--prev" id="lightboxPrev" type="button" aria-label="Capture précédente">
-      <span aria-hidden="true">←</span>
-    </button>
-    <figure class="lightbox-figure">
-      <img id="lightboxImg" src="assets/aircast-partage.webp?v=2" alt="" width="1000" height="700">
-      <figcaption id="lightboxCaption">1 / 4 · Onglet Partager</figcaption>
-    </figure>
-    <button class="lightbox-nav lightbox-nav--next" id="lightboxNext" type="button" aria-label="Capture suivante">
-      <span aria-hidden="true">→</span>
-    </button>
-  </div>
+  </dialog>
 
-  <script src="app.js?v=5" defer></script>
+  <noscript>
+    <p class="noscript">Becklig — outils open source en Rust pour le réseau local. <a href="https://github.com/Becklig">github.com/Becklig</a></p>
+  </noscript>
+
+  <script src="app.js?v=10" defer></script>
 </body>
 </html>
